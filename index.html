@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blazebyte | Project Intake</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --primary: #3b82f6;
+      --text-main: #f8fafc;
+      --text-dim: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+    }
+
+    * { box-sizing: border-box; transition: all 0.2s ease; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      margin: 0;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    h1 { margin: 0; color: var(--accent); font-size: 28px; letter-spacing: -0.5px; }
+    p.subtitle { color: var(--text-dim); margin-top: 8px; }
+
+    section {
+      margin-bottom: 35px;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.3);
+      border-radius: 12px;
+    }
+
+    h3 {
+      color: var(--accent);
+      font-size: 18px;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    input[type="text"], 
+    input[type="email"], 
+    input[type="tel"], 
+    input[type="date"], 
+    input[type="number"], 
+    select, 
+    textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 15px;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #0f172a;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+
+    .checkbox-item input { margin-right: 10px; cursor: pointer; }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover { background: #2563eb; transform: translateY(-1px); }
+
+    .success-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.95);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    @media (max-width: 650px) {
+      .grid, .checkbox-group { grid-template-columns: 1fr; }
+      .container { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>BlazeByte Client Intake</h1>
+    <p class="subtitle">Help us understand your vision for the perfect website.</p>
+  </header>
+
+  <form id="blazeForm">
+    <section>
+      <h3>1. Organization Details</h3>
+      <div class="form-group">
+        <label>Organization / Church Name*</label>
+        <input type="text" id="orgName" required />
+      </div>
+      <div class="form-group">
+        <label>Description of Organization</label>
+        <textarea id="orgDesc" rows="2"></textarea>
+      </div>
+      <div class="grid">
+        <div class="form-group">
+          <label>Email Address*</label>
+          <input type="email" id="email" required />
+        </div>
+        <div class="form-group">
+          <label>Phone Number*</label>
+          <input type="tel" id="phone" required />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>2. Contact Person</h3>
+      <div class="grid">
+        <div class="form-group">
+          <label>Full Name*</label>
+          <input type="text" id="contactName" required />
+        </div>
+        <div class="form-group">
+          <label>Role / Position</label>
+          <input type="text" id="role" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Preferred Communication</label>
+        <select id="prefComm">
+          <option>WhatsApp</option>
+          <option>Phone Call</option>
+          <option>Email</option>
+        </select>
+      </div>
+    </section>
+
+    <section>
+      <h3>3. Purpose & Pages</h3>
+      <label>Main Purpose of Website</label>
+      <textarea id="purpose" rows="2" placeholder="e.g. To reach more people with our sermons..."></textarea>
+      
+      <label>Pages Needed (Select all that apply)</label>
+      <div class="checkbox-group" id="pagesGroup">
+        <div class="checkbox-item"><input type="checkbox" value="Home"> Home</div>
+        <div class="checkbox-item"><input type="checkbox" value="About"> About Us</div>
+        <div class="checkbox-item"><input type="checkbox" value="Sermons"> Sermons</div>
+        <div class="checkbox-item"><input type="checkbox" value="Events"> Events</div>
+        <div class="checkbox-item"><input type="checkbox" value="Blog"> Blog</div>
+        <div class="checkbox-item"><input type="checkbox" value="Gallery"> Gallery</div>
+        <div class="checkbox-item"><input type="checkbox" value="Giving"> Giving/Donation</div>
+        <div class="checkbox-item"><input type="checkbox" value="LiveStream"> Live Stream</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>4. Design & Assets</h3>
+      <div class="grid">
+        <div class="form-group">
+          <label>Do you have a logo?</label>
+          <select id="hasLogo">
+            <option>Yes</option>
+            <option>No</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Style</label>
+          <select id="style">
+            <option>Modern</option>
+            <option>Simple & Clean</option>
+            <option>Colorful</option>
+            <option>Formal</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Reference Websites (Links you like)</label>
+        <textarea id="refs" rows="2"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <h3>5. Logistics</h3>
+      <div class="grid">
+        <div class="form-group">
+          <label>Do you have Hosting?</label>
+          <select id="hosting">
+            <option>Yes</option>
+            <option>No</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Desired Launch Date</label>
+          <input type="date" id="launchDate" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Budget Range (Naira)</label>
+        <input type="number" id="budget" placeholder="e.g. 500000" />
+      </div>
+    </section>
+
+    <button type="submit" id="submitBtn">Send Request to BlazeByte</button>
+  </form>
+</div>
+
+<div class="success-overlay" id="successScreen">
+  <h1 style="color: #4ade80;">✔ Submission Successful</h1>
+  <p>The BlazeByte team has received your request.<br>We will contact you shortly.</p>
+  <button onclick="location.reload()" style="width: auto; padding: 10px 30px;">Send Another</button>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+  import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyATNs4IoZxY7UHtSExk9RMrfUJtBAd93m4",
+    authDomain: "form-client-fdd19.firebaseapp.com",
+    databaseURL: "https://form-client-fdd19-default-rtdb.firebaseio.com",
+    projectId: "form-client-fdd19",
+    storageBucket: "form-client-fdd19.firebasestorage.app",
+    messagingSenderId: "951385769526",
+    appId: "1:951385769526:web:f25210ca1690c84fa37a97"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  const form = document.getElementById("blazeForm");
+  const successScreen = document.getElementById("successScreen");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    
+    // Disable button to prevent double clicks
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true;
+    btn.innerText = "Processing...";
+
+    // Collect Checkboxes
+    const selectedPages = Array.from(document.querySelectorAll('#pagesGroup input:checked'))
+                               .map(cb => cb.value);
+
+    const formData = {
+      organization: {
+        name: document.getElementById("orgName").value,
+        description: document.getElementById("orgDesc").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value
+      },
+      contactPerson: {
+        name: document.getElementById("contactName").value,
+        role: document.getElementById("role").value,
+        preferredMethod: document.getElementById("prefComm").value
+      },
+      projectScope: {
+        purpose: document.getElementById("purpose").value,
+        pagesRequested: selectedPages
+      },
+      design: {
+        hasLogo: document.getElementById("hasLogo").value,
+        style: document.getElementById("style").value,
+        references: document.getElementById("refs").value
+      },
+      logistics: {
+        hosting: document.getElementById("hosting").value,
+        launchDate: document.getElementById("launchDate").value,
+        budget: document.getElementById("budget").value
+      },
+      submittedAt: new Date().toLocaleString()
+    };
+
+    try {
+      const submissionsRef = ref(db, "blazebyte_requests");
+      const newSubmissionRef = push(submissionsRef);
+      await set(newSubmissionRef, formData);
+
+      successScreen.style.display = "flex";
+      form.reset();
+    } catch (error) {
+      alert("Error: " + error.message + "\nMake sure your Firebase Rules are set to public.");
+      btn.disabled = false;
+      btn.innerText = "Send Request to BlazeByte";
+    }
+  });
+</script>
+
+</body>
+</html>
